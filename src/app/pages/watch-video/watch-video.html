@@ -1,0 +1,70 @@
+<div class="main-content">
+    @if (loaded) {
+        <video
+        [src]="'http://localhost:8000' + videoInfo.video"
+        controls
+        preload="metadata"
+        width="700px"
+        class="main-video"
+        ></video>
+        <div class="video-info">
+            {{ cleanViews() }}
+            |
+            {{ cleanDate() }}
+        </div>
+        <div class="user-actions">
+            <div class="creator-info">
+                @if (videoInfo.creatorIcon) {
+                    <img class="creator-icon" [src]="videoInfo.creatorIcon">
+                } @else {
+                    <div class="creator-icon-letter">
+                        {{ creatorFirstLetter }}
+                    </div>
+                }
+                <div class="creator-name-subscriptions">
+                    <span class="creator-name">
+                        {{ videoInfo.creator }}
+                    </span>
+                    <span class="creator-subscriptions">
+                        {{ cleanSubscribers() }}
+                    </span>
+                </div>
+            </div>
+            <div class="actions-container">
+                <div class="like-dislike-container">
+                    <div class="video-impression" [class.active]="userImpression == 'like'"  matTooltip="Like" matRipple (click)="toggleVideoLike()">
+                        <img [src]="likeImage">
+                    </div>
+                    <div class="video-impression" [class.active]="userImpression == 'dislike'" matTooltip="Dislike" matRipple (click)="toggleVideoDislike()">
+                        <img [src]="dislikeImage">
+                    </div>
+                </div>
+                <button [matButton]="subscribeButtonType" class="subscribe-button" (click)="toggleChannelSubscription()">
+                    @if (userSubscribed) {
+                        Subscribed
+                    } @else {
+                        Subscribe
+                    }
+                </button>
+            </div>
+        </div>
+        <div class="description">
+            {{ videoInfo.description }}
+        </div>
+    }
+</div>
+<div class="videos-container" #videosContainer>
+    @for (video of videos; track $index) {
+        <app-video-component
+        [title]="video.title"
+        [thumbnail]="video.thumbnail"
+        [views]="video.views"
+        [creator]="video.creator"
+        [creatorIcon]="video.creatorIcon"
+        [verified]="video.verified"
+        [publishDate]="video.publishDate"
+        [duration]="video.duration"
+        routerLink="/videos/watch"
+        [queryParams]="{ id: video.id }"></app-video-component>
+    }
+</div>

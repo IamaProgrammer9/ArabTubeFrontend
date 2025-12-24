@@ -1,0 +1,59 @@
+<h2 class="header">
+    <span class="title-content">Upload Video</span>
+    <div class="actions-container">
+        <button matIconButton (click)="close()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+</h2>
+<div class="dialog-content">
+    <form #formElement [formGroup]="mainForm" (ngSubmit)="onSubmit($event)" class="main-form">
+        <div class="divider">
+            <span>Video Info</span>
+        </div>
+        <mat-form-field appearance="outline">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" (input)="onTitleInput()">
+            <mat-icon matIconSuffix>
+                language
+            </mat-icon>
+            <mat-error [hidden]="!mainForm.get('description')?.hasError('required')">
+                This field is required
+            </mat-error>
+            <mat-error [hidden]="!mainForm.get('title')?.hasError('max')">
+                Max Length is 50
+            </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description"></textarea>
+            <mat-icon matIconSuffix>description</mat-icon>
+            <mat-error [hidden]="!mainForm.get('description')?.hasError('required')">
+                This field is required
+            </mat-error>
+            <mat-error [hidden]="!mainForm.get('description')?.hasError('max')">
+                Max Length is 50
+            </mat-error>
+        </mat-form-field>
+        <input type="file" #thumbnailInput style="display: none;" (change)="onThumbnailChange($event)">
+        <input type="file" #videoInput style="display: none;" (change)="onVideoChange($event)">
+        <button matButton="filled" (click)="thumbnailInput.click()" type="button">
+            Choose Thumbnail <mat-icon>image</mat-icon>
+        </button>
+        <button matButton="filled" (click)="videoInput.click()" type="button">
+            Choose Video <mat-icon>video_file</mat-icon>
+        </button>
+    </form>
+    <div class="video-info">
+        @if (thumbnailPreview) {
+            <img [src]="thumbnailPreview" class="thumbnail-preview">
+        } @else {
+            <div class="empty-thumbnail-preview">
+                <mat-icon class="empty-thumbnail-preview-icon">image</mat-icon>
+            </div>
+        }
+        <button matButton="filled" class="submit-button" (click)="onSubmit($event)">
+            Upload <mat-icon>send</mat-icon>
+        </button>
+    </div>
+</div>

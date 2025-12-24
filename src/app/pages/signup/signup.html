@@ -1,0 +1,51 @@
+<div class="signup-box">
+    <header class="signup-header">
+        <div class="header-text">
+            <img src="assets/brand/logo_cut.png">
+            <span>Sign Up</span>
+        </div>
+    </header>
+    <form class="main-signup-form" (submit)="submit($event)">
+        <div class="divider">
+            <span>{{ signupMessage }}</span>
+        </div>
+        <mat-form-field appearance="outline">
+            <mat-label>Username</mat-label>
+            <input matInput [formControl]="username">
+            <mat-error [hidden]="!password.hasError('alreadyExists')">
+                Username already exists!
+            </mat-error>
+            <mat-icon matIconSuffix>
+                receipt_long
+            </mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput [formControl]="password" (input)="passwordInput()" type="password">
+            <mat-error [hidden]="!password.hasError('length')">
+                Password must be at least 8 chars long
+            </mat-error>
+            <mat-icon matIconSuffix>
+                password
+            </mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Password (again)</mat-label>
+            <input matInput [formControl]="password_again" (input)="passwordAgainInput()" type="password">
+            <mat-error [hidden]="!password_again.hasError('match')">
+                Passwords must match!
+            </mat-error>
+            <mat-icon matIconSuffix>
+                password
+            </mat-icon>
+        </mat-form-field>
+        <div class="buttons-container">
+            <button matButton="outlined" routerLink="/signin">
+                Sign In
+            </button>
+            <button #submitButton matButton="filled" type="submit">
+                Create Account
+            </button>
+        </div>
+    </form>
+</div>

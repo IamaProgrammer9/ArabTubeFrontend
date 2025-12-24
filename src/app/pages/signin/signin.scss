@@ -1,0 +1,93 @@
+:host {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.signin-box {
+    width: 420px;
+    aspect-ratio: 12 / 14;
+    background-color: rgb(25, 25, 25);
+    border-radius: 15px;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: 120px 1fr;
+}
+
+.signin-header {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border-bottom: 1px solid rgb(56, 56, 56);
+
+    .logo {
+        height: 20%;
+    }
+
+    .header-text {
+        font-weight: 600;
+        font-size: 2.6rem;
+        color: white;
+        line-height: 2.8rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+
+        img {
+            height: 3rem;
+        }
+    }
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    color: white;
+}
+
+.divider span {
+    padding: 0 12px;
+    /* space between text and lines */
+    white-space: nowrap;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ccc;
+}
+
+.main-signin-form {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: column;
+    padding-top: 20px;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+.main-signin-form>* {
+    width: 80%;
+}
+
+.buttons-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    
+    * {
+        width: 47%;
+    }
+}

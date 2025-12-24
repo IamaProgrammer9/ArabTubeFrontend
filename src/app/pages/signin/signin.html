@@ -1,0 +1,35 @@
+<div class="signin-box">
+    <header class="signin-header">
+        <div class="header-text">
+            <img src="assets/brand/logo_cut.png">
+            <span>Sign In</span>
+        </div>
+    </header>
+    <form class="main-signin-form" (submit)="submit($event)">
+        <div class="divider">
+            <span>Your Info</span>
+        </div>
+        <mat-form-field appearance="outline">
+            <mat-label>Username</mat-label>
+            <input matInput [formControl]="username">
+            <mat-icon matIconSuffix>
+                receipt_long
+            </mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput [formControl]="password" type="password">
+            <mat-icon matIconSuffix>
+                password
+            </mat-icon>
+        </mat-form-field>
+        <div class="buttons-container">
+            <button matButton="outlined" routerLink="/signup" type="button">
+                Create Account
+            </button>
+            <button matButton="filled" type="submit">
+                Sign In
+            </button>
+        </div>
+    </form>
+</div>

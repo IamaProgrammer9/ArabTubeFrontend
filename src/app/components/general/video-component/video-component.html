@@ -1,0 +1,39 @@
+<div class="thumbnail-container">
+    <img [src]="thumbnailImage" class="thumbnail">
+    <span class="duration">
+        {{ cleanedDuration }}
+    </span>
+</div>
+<div class="title">
+    {{ title }}
+</div>
+<div class="channel">
+    @if (creatorIcon) {
+        <span class="channel-image">
+            <img [src]="creatorIcon">
+        </span>
+    } @else {
+        <span class="channel-image-letter">
+            {{ creatorFirstLetter }}
+        </span>
+    }
+    <span class="channel-name">
+        {{ creator }}
+    </span>
+    @if (verified) {
+        <div class="verified-badge">
+            <img src="assets/channels/verified_red.png">
+        </div>
+    }
+</div>
+<div class="video-info">
+    <span class="video-views">
+        {{ cleanedViews }}
+    </span>
+    <mat-icon class="breaker">
+        trip_origin
+    </mat-icon>
+    <span class="video-date">
+        {{ cleanedDate }}
+    </span>
+</div>

@@ -1,0 +1,7 @@
+@for (item of items; track $index) {
+    <button matIconButton [class.active]="$index == activeItemIndex" [matTooltip]="item.name" matTooltipPosition="right">
+        <mat-icon>
+            {{ item.icon }}
+        </mat-icon>
+    </button>
+}

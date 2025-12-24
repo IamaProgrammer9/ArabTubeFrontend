@@ -1,0 +1,19 @@
+<app-mini-sidebar></app-mini-sidebar>
+<div class="main-container">
+    <app-recommendation-categories></app-recommendation-categories>
+    <div class="video-container" #videoContainer>
+        @for (video of videos; track $index) {
+            <app-video-component
+            [title]="video.title"
+            [thumbnail]="video.thumbnail"
+            [views]="video.views"
+            [creator]="video.creator"
+            [creatorIcon]="video.creatorIcon"
+            [verified]="video.verified"
+            [publishDate]="video.publishDate"
+            [duration]="video.duration"
+            routerLink="/videos/watch"
+            [queryParams]="{ id: video.id }"></app-video-component>
+        }
+    </div>
+</div>

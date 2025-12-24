@@ -1,0 +1,42 @@
+<div class="menu-button-container">
+    <button matIconButton class="menu-button">
+        <mat-icon>menu</mat-icon>
+    </button>
+</div>
+<div class="logo-container">
+    <img src="assets/brand/logo.png" routerLink="/">
+</div>
+<div class="search-bar-container">
+    <div class="search">
+        <input class="search-input" placeholder="Search">
+        <button class="search-button" matRipple>
+            <mat-icon>search</mat-icon>
+        </button>
+    </div>
+</div>
+<div class="account-info">
+    @if (user() !== null) {
+        <div class="registered-box">
+            <button matIconButton matTooltip="Create" (click)="openUploadVideoDialog()">
+                <mat-icon>add</mat-icon>
+            </button>
+            <button matIconButton matTooltip="Mail">
+                <mat-icon>mail</mat-icon>
+            </button>
+            @if (user()?.profileIcon) {
+                <div class="no-profile-image" [matTooltip]="user()?.username">
+                    {{ userNameFirstLetter }}
+                </div>
+            }
+        </div>
+    } @else {
+        <div class="unregistered-box">
+            <button matButton="outlined" routerLink="signin">
+                Sign In
+            </button>
+            <button matButton="filled">
+                Join Us
+            </button>
+        </div>
+    }
+</div>

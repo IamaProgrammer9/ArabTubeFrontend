@@ -1,0 +1,5 @@
+@for (category of categories; track $index) {
+    <div class="category" [class.active]="$index==activeCategoryIndex">
+        {{ category }}
+    </div>
+}

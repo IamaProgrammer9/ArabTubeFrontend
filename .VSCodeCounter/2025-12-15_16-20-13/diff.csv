@@ -1,0 +1,6 @@
+"filename", "language", "TypeScript", "SCSS", "HTML", "comment", "blank", "total"
+"/Users/omarmohamed/Documents/Coding Projects/ArabTube/ArabTubeFrontend/src/app/pages/watch-video/watch-video.html", "HTML", 0, 0, 15, 0, 0, 15
+"/Users/omarmohamed/Documents/Coding Projects/ArabTube/ArabTubeFrontend/src/app/pages/watch-video/watch-video.scss", "SCSS", 0, 11, 0, 1, 2, 14
+"/Users/omarmohamed/Documents/Coding Projects/ArabTube/ArabTubeFrontend/src/app/pages/watch-video/watch-video.ts", "TypeScript", 69, 0, 0, 0, 9, 78
+"/Users/omarmohamed/Documents/Coding Projects/ArabTube/ArabTubeFrontend/src/app/services/http-video-service.ts", "TypeScript", 15, 0, 0, 0, 5, 20
+"Total", "-", 84, 11, 15, 1, 16, 127
