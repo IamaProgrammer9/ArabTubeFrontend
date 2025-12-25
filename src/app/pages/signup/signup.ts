@@ -37,8 +37,10 @@ export class Signup {
     };
     const username = this.username.value;
     const password = this.password.value;
+
     this.signupService.signUp(username as string, password as string).subscribe({
       next: (res) => {
+        console.log(res);
         this.router.navigate(['/signin']);
       },
       error: (err) => {
